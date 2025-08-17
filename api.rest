@@ -1,0 +1,85 @@
+### Get Welcome
+GET http://backend.tld:5000/index.php/
+Accept: application/json
+
+### Get Departments
+GET http://backend.tld:5000/index.php/api/departments
+Accept: application/json
+
+### Create Department
+POST http://backend.tld:5000/index.php/api/departments
+Content-Type: application/json
+
+{
+  "departement_name": "Finance",
+  "max_clock_in_time": "09:00:00",
+  "max_clock_out_time": "17:00:00"
+}
+
+### Update Department (id=1)
+PUT http://backend.tld:5000/index.php/api/departments/1
+Content-Type: application/json
+
+{
+  "departement_name": "Engineering Updated",
+  "max_clock_in_time": "09:00:00",
+  "max_clock_out_time": "18:00:00"
+}
+
+### Delete Department (id=2)
+DELETE http://backend.tld:5000/index.php/api/departments/2
+
+
+### Get Employees
+GET http://backend.tld:5000/index.php/api/employees
+Accept: application/json
+
+### Create Employee
+POST http://backend.tld:5000/index.php/api/employees
+Content-Type: application/json
+
+{
+  "employee_id": "EMP-003",
+  "departement_id": 1,
+  "name": "Charlie",
+  "address": "Jl. Kenanga"
+}
+
+### Update Employee (id=1)
+PUT http://backend.tld:5000/index.php/api/employees/1
+Content-Type: application/json
+
+{
+  "departement_id": 1,
+  "name": "Alice Updated",
+  "address": "Jl. Mawar Baru"
+}
+
+### Delete Employee (id=2)
+DELETE http://backend.tld:5000/index.php/api/employees/2
+
+
+### Clock In (gunakan employee_id)
+POST http://backend.tld:5000/index.php/api/attendances/clock-in
+Content-Type: application/json
+
+{
+  "employee_id": "EMP-003"
+}
+
+### Clock Out (pakai attendance_id dari response Clock In)
+PUT http://backend.tld:5000/index.php/api/attendances/clock-out
+Content-Type: application/json
+
+{
+  "employee_id": "EMP-003",
+  "attendance_id": "ATT-20250816103000-abcdef"
+}
+
+### Attendance Logs (filter date hari ini)
+GET http://backend.tld:5000/index.php/api/attendances/logs?date=2025-08-17
+Accept: application/json
+
+### Attendance Logs (filter date range + departement_id)
+GET http://backend.tld:5000/index.php/api/attendances/logs?date_from=2025-08-01&date_to=2025-08-31&departement_id=1
+Accept: application/json
